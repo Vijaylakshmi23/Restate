@@ -11,7 +11,8 @@ import WorkspaceEditor from './components/WorkspaceEditor';
 
 import {
   createWorkspaceOnServer,
-  getWorkspacesFromServer
+  getWorkspacesFromServer,
+  getRecentActivityFromServer
 } from './api/workspaceAPI';
 
 function App() {
@@ -23,6 +24,9 @@ function App() {
   const [selectedWorkspace, setSelectedWorkspace] = useState(null);
   const [connectionStatus, setConnectionStatus] = useState('Checking...');
   const [activePage, setActivePage] = useState('dashboard');
+  const [activities, setActivities] = useState([]);
+  const [activityLoading, setActivityLoading] = useState(false);
+  const [activityError, setActivityError] = useState('');
 
 
   // Load workspaces from IndexedDB and cloud
@@ -91,6 +95,20 @@ function App() {
     loadWorkspaces();
 
   }, []);
+
+
+  // Load persisted activity when the Recent Activity page is opened
+  useEffect(() => {
+    if (activePage !== 'activity') return;
+    let cancelled = false;
+    setActivityLoading(true);
+    setActivityError('');
+    getRecentActivityFromServer()
+      .then(items => { if (!cancelled) setActivities(items); })
+      .catch(() => { if (!cancelled) setActivityError('Could not load activity. Make sure the backend is running.'); })
+      .finally(() => { if (!cancelled) setActivityLoading(false); });
+    return () => { cancelled = true; };
+  }, [activePage]);
 
 
   // Monitor backend connection
@@ -451,21 +469,32 @@ function App() {
               <p>See where to continue working in ReState.</p>
             </div>
 
-            <div className="empty-state">
-              <div className="empty-state-icon">↻</div>
-              <h3>Activity history is not enabled yet</h3>
-              <p>
-                This demo currently focuses on saving and recovering workspace
-                state. It does not yet keep a separate timeline of every action.
-                Your saved workspaces remain available below.
-              </p>
-              <button
-                className="create-button"
-                onClick={() => setActivePage('workspaces')}
-              >
-                Go to My Workspaces →
-              </button>
-            </div>
+            {activityLoading ? (
+              <p>Loading your activity...</p>
+            ) : activityError ? (
+              <div className="empty-state"><p>{activityError}</p></div>
+            ) : activities.length === 0 ? (
+              <div className="empty-state">
+                <div className="empty-state-icon">↻</div>
+                <h3>No activity yet</h3>
+                <p>Create a workspace or save some editor content. Your activity will appear here.</p>
+              </div>
+            ) : (
+              <section className="workspace-list">
+                {activities.map(activity => (
+                  <article className="workspace-card" key={activity.id}>
+                    <div className="workspace-icon">↻</div>
+                    <div className="workspace-details">
+                      <h3>{activity.action === 'WORKSPACE_CREATED' ? 'Workspace created' : 'Workspace saved'}</h3>
+                      <p>{activity.workspaceName} — {activity.details}</p>
+                      <span className="save-status">
+                        {new Date(activity.createdAt).toLocaleString()}
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </section>
+            )}
 
           </section>
 
