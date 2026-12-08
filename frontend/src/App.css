@@ -886,7 +886,7 @@
 .panel-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
 .panel-heading h2 { color:#202b46; font-size:17px; margin:0 0 6px; }
 .panel-heading p { color:#9299a8; font-size:12px; margin:0; }
-.text-action { border:0; background:transparent; color:#5274e8; font:600 12px inherit; cursor:pointer; white-space:nowrap; }
+.text-action { border:0; background:transparent; color:#5274e8; font:inherit; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; }
 .dashboard-recent-list { display:flex; flex-direction:column; }
 .dashboard-workspace-row { display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid #f0f2f6; min-width:0; }
 .dashboard-workspace-row:first-child { border-top:0; }
