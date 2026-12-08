@@ -225,7 +225,7 @@ function WorkspaceEditor({ workspace, onBack }) {
           className={activeTab === 'tasks' ? 'active' : ''}
           onClick={() => setActiveTab('tasks')}
         >
-          Tasks
+          Workflow
         </button>
 
       </div>
@@ -245,31 +245,68 @@ function WorkspaceEditor({ workspace, onBack }) {
         )}
 
         {activeTab === 'notes' && (
-          <div>
+          <div className="tab-placeholder">
             <h3>Notes</h3>
-            <p>Your workspace notes will be available here.</p>
+            <p>
+              A separate notes editor is not included in this demo yet.
+              Use the Editor tab for content that should be saved and recovered.
+            </p>
           </div>
         )}
 
         {activeTab === 'tasks' && (
-          <div>
+          <div className="workflow-panel">
             <h3>Workflow Progress</h3>
+            <p>
+              Track your progress through a simple five-step workflow.
+              This is a progress marker, not a task checklist.
+            </p>
 
-            <p>Current step: {workflowStep} of 5</p>
-
-            <button
-              disabled={workflowStep === 1}
-              onClick={() => setWorkflowStep(step => step - 1)}
+            <div
+              className="workflow-progress"
+              role="progressbar"
+              aria-label="Workflow progress"
+              aria-valuemin="1"
+              aria-valuemax="5"
+              aria-valuenow={workflowStep}
             >
-              Previous
-            </button>
+              <div
+                className="workflow-progress-fill"
+                style={{ width: `${workflowStep * 20}%` }}
+              />
+            </div>
 
-            <button
-              disabled={workflowStep === 5}
-              onClick={() => setWorkflowStep(step => step + 1)}
-            >
-              Next
-            </button>
+            <div className="workflow-steps">
+              {['Plan', 'Create', 'Review', 'Refine', 'Complete'].map((stage, index) => (
+                <span
+                  className={index < workflowStep ? 'workflow-step complete' : 'workflow-step'}
+                  key={stage}
+                >
+                  <span className="workflow-step-number">{index + 1}</span>
+                  {stage}
+                </span>
+              ))}
+            </div>
+
+            <p className="workflow-current">
+              Current step: <strong>{workflowStep} of 5</strong>
+            </p>
+
+            <div className="workflow-actions">
+              <button
+                disabled={workflowStep === 1}
+                onClick={() => setWorkflowStep(step => step - 1)}
+              >
+                ← Previous
+              </button>
+
+              <button
+                disabled={workflowStep === 5}
+                onClick={() => setWorkflowStep(step => step + 1)}
+              >
+                Next →
+              </button>
+            </div>
           </div>
         )}
 
