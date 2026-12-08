@@ -99,7 +99,7 @@ function App() {
 
   // Load persisted activity when the Recent Activity page is opened
   useEffect(() => {
-    if (activePage !== 'activity') return;
+    if (activePage !== 'activity' && activePage !== 'dashboard') return;
     let cancelled = false;
     setActivityLoading(true);
     setActivityError('');
@@ -308,46 +308,71 @@ function App() {
 
         {/* DASHBOARD PAGE */}
         {activePage === 'dashboard' && (
-
-          <>
-
-            <section className="welcome">
-
-              <p className="eyebrow">
-                YOUR PERSONAL WORKSPACE
-              </p>
-
-              <h1>Welcome back!</h1>
-
-              <p>
-                Pick up exactly where you left off.
-              </p>
-
-            </section>
-
-
-            <section className="info-section">
-
-              <h3>Your ReState Overview</h3>
-
-              <p>
-                You currently have {workspaces.length} workspace(s).
-                Your work is protected with ReState.
-              </p>
-
-              <button
-                className="create-button"
-                onClick={() => setActivePage('workspaces')}
-              >
-                View My Workspaces →
+          <section className="dashboard-home">
+            <div className="dashboard-hero">
+              <div>
+                <p className="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                <h1>Welcome back!</h1>
+                <p>Your ideas, projects and progress—ready when you are.</p>
+              </div>
+              <button className="create-button" onClick={() => { setActivePage('workspaces'); setShowForm(true); }}>
+                + Create Workspace
               </button>
+            </div>
 
-            </section>
+            <div className="dashboard-metrics">
+              <article className="metric-card">
+                <span className="metric-icon">▦</span>
+                <div><p>Total workspaces</p><strong>{workspaces.length}</strong><small>Saved in your account</small></div>
+              </article>
+              <article className="metric-card">
+                <span className="metric-icon">↻</span>
+                <div><p>Recent activity</p><strong>{activities.length}</strong><small>Latest recorded events</small></div>
+              </article>
+              <article className="metric-card">
+                <span className={`metric-icon ${connectionStatus === 'Online' ? 'metric-online' : ''}`}>●</span>
+                <div><p>Backend status</p><strong className="metric-status">{connectionStatus}</strong><small>Local server connection</small></div>
+              </article>
+            </div>
 
-          </>
+            <div className="dashboard-columns">
+              <section className="dashboard-panel">
+                <div className="panel-heading">
+                  <div><h2>Your workspaces</h2><p>Jump back into a project.</p></div>
+                  <button className="text-action" onClick={() => setActivePage('workspaces')}>View all →</button>
+                </div>
+                {isLoading ? <p className="dashboard-muted">Loading workspaces...</p> : workspaces.length === 0 ? (
+                  <div className="dashboard-empty"><span>▦</span><h3>No workspaces yet</h3><p>Create your first workspace to get started.</p><button className="create-button" onClick={() => { setActivePage('workspaces'); setShowForm(true); }}>Create Workspace</button></div>
+                ) : (
+                  <div className="dashboard-recent-list">
+                    {workspaces.slice(0, 4).map(workspace => (
+                      <div className="dashboard-workspace-row" key={workspace.id}>
+                        <span className="workspace-icon">W</span>
+                        <div className="workspace-details"><h3>{workspace.name}</h3><p>Workspace ready to continue</p></div>
+                        <button className="open-button" onClick={() => setSelectedWorkspace(workspace)}>Open →</button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
 
+              <section className="dashboard-panel activity-preview">
+                <div className="panel-heading">
+                  <div><h2>Recent activity</h2><p>Your latest workspace updates.</p></div>
+                  <button className="text-action" onClick={() => setActivePage('activity')}>See all →</button>
+                </div>
+                {activityLoading ? <p className="dashboard-muted">Loading activity...</p> : activities.length === 0 ? (
+                  <div className="dashboard-empty compact"><span>↻</span><p>Activity will appear here when you create or save a workspace.</p></div>
+                ) : activities.slice(0, 5).map(activity => (
+                  <div className="activity-preview-row" key={activity.id}>
+                    <span className="activity-dot"></span>
+                    <div><strong>{activity.action === 'WORKSPACE_CREATED' ? 'Workspace created' : 'Workspace saved'}</strong><p>{activity.workspaceName}</p><small>{new Date(activity.createdAt).toLocaleString()}</small></div>
+                  </div>
+                ))}
+              </section>
+            </div>
+          </section>
         )}
-
 
         {/* MY WORKSPACES PAGE */}
         {activePage === 'workspaces' && (
