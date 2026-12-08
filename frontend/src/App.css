@@ -863,3 +863,62 @@
     font-size: 10px;
   }
 }
+
+
+/* Dashboard home refresh */
+.dashboard-home { max-width: 1200px; margin: 42px auto 0; }
+.dashboard-hero { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:34px 36px; border-radius:18px; background:linear-gradient(115deg,#202f55 0%,#3857a5 58%,#5274e8 100%); color:#fff; box-shadow:0 14px 35px rgba(42,68,140,.15); }
+.dashboard-hero .eyebrow { color:#cbd7ff; margin-bottom:12px; }
+.dashboard-hero h1 { color:#fff; font-size:clamp(28px,4vw,38px); letter-spacing:-1px; margin:0 0 10px; }
+.dashboard-hero p:last-child { color:#e0e7ff; font-size:14px; margin:0; }
+.dashboard-hero .create-button { background:#fff; color:#3857a5; box-shadow:none; white-space:nowrap; }
+.dashboard-hero .create-button:hover { background:#edf1ff; }
+.dashboard-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:22px 0; }
+.metric-card { display:flex; align-items:center; gap:16px; padding:21px; background:#fff; border:1px solid #e8eaf0; border-radius:14px; min-width:0; }
+.metric-icon { width:43px; height:43px; flex-shrink:0; display:grid; place-items:center; border-radius:12px; background:#edf1ff; color:#5274e8; font-size:20px; font-weight:800; }
+.metric-icon.metric-online { background:#e6f8ef; color:#219568; }
+.metric-card p { color:#858c9c; font-size:12px; margin:0 0 5px; }
+.metric-card strong { display:block; color:#202b46; font-size:22px; line-height:1.25; overflow-wrap:anywhere; }
+.metric-card small { display:block; color:#9aa2b1; font-size:11px; margin-top:4px; }
+.metric-card .metric-status { font-size:16px; }
+.dashboard-columns { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); gap:18px; align-items:start; }
+.dashboard-panel { min-width:0; background:#fff; border:1px solid #e8eaf0; border-radius:15px; padding:23px; }
+.panel-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+.panel-heading h2 { color:#202b46; font-size:17px; margin:0 0 6px; }
+.panel-heading p { color:#9299a8; font-size:12px; margin:0; }
+.text-action { border:0; background:transparent; color:#5274e8; font:600 12px inherit; cursor:pointer; white-space:nowrap; }
+.dashboard-recent-list { display:flex; flex-direction:column; }
+.dashboard-workspace-row { display:flex; align-items:center; gap:12px; padding:13px 0; border-top:1px solid #f0f2f6; min-width:0; }
+.dashboard-workspace-row:first-child { border-top:0; }
+.dashboard-workspace-row .workspace-icon { width:40px; height:40px; font-size:16px; }
+.dashboard-workspace-row .workspace-details h3 { font-size:13px; margin-bottom:4px; }
+.dashboard-workspace-row .workspace-details p { font-size:11px; margin:0; }
+.dashboard-workspace-row .open-button { padding:9px 12px; font-size:11px; white-space:nowrap; }
+.activity-preview-row { display:flex; gap:12px; padding:13px 0; border-top:1px solid #f0f2f6; }
+.activity-preview-row:first-of-type { border-top:0; }
+.activity-dot { width:9px; height:9px; flex-shrink:0; margin-top:5px; border-radius:50%; background:#5274e8; box-shadow:0 0 0 4px #edf1ff; }
+.activity-preview-row strong { color:#34446f; font-size:12px; }
+.activity-preview-row p { color:#697797; font-size:12px; margin:4px 0; }
+.activity-preview-row small { color:#a0a7b5; font-size:10px; }
+.dashboard-muted { color:#9299a8; font-size:13px; padding:12px 0; }
+.dashboard-empty { text-align:center; padding:24px 12px; }
+.dashboard-empty > span { display:inline-grid; place-items:center; width:42px; height:42px; border-radius:12px; background:#edf1ff; color:#5274e8; font-size:20px; margin-bottom:10px; }
+.dashboard-empty h3 { color:#202b46; font-size:14px; margin:0 0 7px; }
+.dashboard-empty p { color:#9299a8; font-size:12px; line-height:1.6; margin:0 0 14px; }
+.dashboard-empty.compact { padding:18px 8px; }
+.dashboard-empty.compact p { margin:0; }
+@media (max-width: 900px) {
+  .dashboard-columns { grid-template-columns:1fr; }
+}
+@media (max-width: 700px) {
+  .dashboard-home { margin-top:26px; }
+  .dashboard-hero { align-items:flex-start; flex-direction:column; padding:25px 22px; }
+  .dashboard-metrics { grid-template-columns:1fr; gap:10px; }
+  .metric-card { padding:16px; }
+  .dashboard-panel { padding:18px; }
+}
+@media (max-width: 420px) {
+  .dashboard-workspace-row { flex-wrap:wrap; }
+  .dashboard-workspace-row .workspace-details { flex:1; }
+  .dashboard-workspace-row .open-button { margin-left:auto; }
+}
