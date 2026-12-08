@@ -443,13 +443,29 @@ function App() {
         {/* RECENT ACTIVITY PAGE */}
         {activePage === 'activity' && (
 
-          <section className="info-section">
+          <section className="page-section">
 
-            <h2>Recent Activity</h2>
+            <div className="page-heading">
+              <p className="eyebrow">YOUR WORKSPACE HISTORY</p>
+              <h1>Recent Activity</h1>
+              <p>See where to continue working in ReState.</p>
+            </div>
 
-            <p>
-              Workspace activity tracking will be available here.
-            </p>
+            <div className="empty-state">
+              <div className="empty-state-icon">↻</div>
+              <h3>Activity history is not enabled yet</h3>
+              <p>
+                This demo currently focuses on saving and recovering workspace
+                state. It does not yet keep a separate timeline of every action.
+                Your saved workspaces remain available below.
+              </p>
+              <button
+                className="create-button"
+                onClick={() => setActivePage('workspaces')}
+              >
+                Go to My Workspaces →
+              </button>
+            </div>
 
           </section>
 
@@ -459,12 +475,45 @@ function App() {
         {/* SETTINGS PAGE */}
         {activePage === 'settings' && (
 
-          <section className="info-section">
+          <section className="page-section">
 
-            <h2>Settings</h2>
+            <div className="page-heading">
+              <p className="eyebrow">RESTATE CONFIGURATION</p>
+              <h1>Settings</h1>
+              <p>Application and data-storage status for this demo.</p>
+            </div>
 
-            <p>
-              Manage your ReState preferences here.
+            <div className="settings-grid">
+
+              <article className="setting-card">
+                <span className="setting-label">Connection</span>
+                <strong>{connectionStatus}</strong>
+                <p>Live status of the Spring Boot backend connection.</p>
+              </article>
+
+              <article className="setting-card">
+                <span className="setting-label">Local storage</span>
+                <strong>IndexedDB</strong>
+                <p>Workspace data is saved in this browser for local recovery.</p>
+              </article>
+
+              <article className="setting-card">
+                <span className="setting-label">Cloud storage</span>
+                <strong>Spring Boot + MySQL</strong>
+                <p>When the backend is available, workspace state is synchronized.</p>
+              </article>
+
+              <article className="setting-card">
+                <span className="setting-label">Workspace count</span>
+                <strong>{workspaces.length}</strong>
+                <p>Workspaces currently loaded in this session.</p>
+              </article>
+
+            </div>
+
+            <p className="settings-note">
+              Account management and editable preferences are outside the scope
+              of this demonstration build.
             </p>
 
           </section>
